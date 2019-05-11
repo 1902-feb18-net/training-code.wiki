@@ -1,54 +1,52 @@
-# project 1: store web application
-April 22 2019 Arlington .NET / Nick Escalona
+# project 1: store web app
+February 18 2018 Arlington .NET / Nick Escalona
 
 ## functionality
 * place orders to store locations for customers
+* get a suggested order for a customer based on his order history
+* search customers by name
 * display details of an order
 * display all order history of a store location
 * display all order history of a customer
-* display order history (optional: sorted by earliest, latest, cheapest, most expensive)
+* display order history sorted by earliest, latest, cheapest, most expensive
+* display some statistics based on order history
 * persistent data (SQL)
 * client-side validation
 * server-side validation
 * exception handling
 * CSRF prevention
-* (optional: search customers by name)
-* (optional: display some statistics based on order history)
-* (optional: get a suggested order for a customer based on his order history)
-* (optional: logging)
+* logging
 
 ## structure
 
 ### business logic
 * class library
 * contains all business logic
-* contains domain classes (customer, order, store, product, etc.)
-* documentation with XML comments
+* contains entity classes (customer, order, store, product, etc.)
 * has no dependency on UI or any input/output considerations
-* repository pattern abstracts EF-based data access
+* repository pattern (whether implemented here or in the data access project) abstracts EF-based data access
 
 ### user interface
 * ASP.NET MVC web application
 * strongly-typed views
 * minimize logic in views
-* use dependency injection
 * customize the default styling to some extent
 
 ### data access
 * class library
-* contains EF DbContext, entity classes, and repository implementations
-* as much as possible no business logic should be here
+* contains EF DbContext
+* if it has DTOs, no business logic should be on them
 
 ### test
 * use TDD for some of the application
 * focus on unit testing business logic
-* data access tests (if present) should not impact the app's actual database
+* data access tests should not impact the app's actual database
 
 ## object model
 ### customer
 * has first name, last name, etc.
+* has a default store location to order from
 * cannot place more than one order from the same location within two hours
-* (optional: has a default store location to order from)
 
 ### order
 * has a store location
@@ -61,8 +59,8 @@ April 22 2019 Arlington .NET / Nick Escalona
 * has an inventory
 * inventory decreases when orders are accepted
 * rejects orders that cannot be fulfilled with remaining inventory
+* relationship between products sold and inventory required must have some complexity for at least one product
 * has order history
-* (optional: relationship between products sold and inventory required has some complexity for at least one product)
 
 ### products
 
